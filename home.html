@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart City Surveillance: AI Cameras for Public Safety | Ethics Simulator</title>
+  <!-- Tailwind CSS via CDN (No build step required for GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            civic: {
+              900: '#0f172a', // Deep Navy
+              800: '#1e293b', // Slate Navy
+              700: '#334155',
+              100: '#f1f5f9',
+              50: '#f8fafc',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth transitions for progress bars and tab panels */
+    .gauge-fill {
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+    }
+    .page-section {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom segmented radio card styling */
+    .option-card input:checked + div {
+      border-color: #0d9488; /* Teal-600 */
+      background-color: #f0fdfa; /* Teal-50 */
+      box-shadow: 0 1px 3px rgba(13, 148, 136, 0.15);
+    }
+    .option-card input:checked + div .radio-dot {
+      border-color: #0d9488;
+      background-color: #0d9488;
+    }
+    .option-card input:checked + div .radio-dot::after {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: white;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="bg-civic-900 text-white sticky top-0 z-50 shadow-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 md:h-16 gap-3">
+        <!-- Brand / Project Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-teal-600 flex items-center justify-center shrink-0 shadow-inner">
+            <!-- Shield/Camera SVG Icon -->
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-teal-400 block">Technology & Society Ethics Simulator</span>
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight">Smart City Surveillance: AI Cameras for Public Safety</h1>
+          </div>
+        </div>
+
+        <!-- 4-Page Navigation Tabs -->
+        <nav aria-label="Primary Navigation" class="flex flex-wrap gap-1.5 sm:gap-2">
+          <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-teal-600 text-white">
+            1 · Home
+          </button>
+          <button onclick="navigateTo('simulator')" id="nav-simulator" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+            2 · Simulator
+          </button>
+          <button onclick="navigateTo('model')" id="nav-model" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+            3 · How the Model Works
+          </button>
+          <button onclick="navigateTo('references')" id="nav-references" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+            4 · References & Team
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ============================================================ -->
+    <!-- PAGE 1: HOME                                                 -->
+    <!-- ============================================================ -->
+    <section id="page-home" class="page-section space-y-8">
+      <!-- Hero Banner -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-civic-900 via-civic-800 to-slate-900 px-6 py-10 sm:px-10 sm:py-12 text-white">
+          <div class="max-w-3xl space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+              <span>Urban Tech Governance Case Study</span>
+              <span>•</span>
+              <span>Work-in-Progress Research Prototype</span>
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              AI-Powered Public Surveillance: Balancing Urban Safety, Privacy, and Justice
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Cities across Metro Manila and around the world are deploying intelligent CCTV networks equipped with computer vision, facial recognition, and behavioral analytics to deter crime and manage traffic. Yet every technical configuration encodes ethical choices—affecting citizen privacy, algorithmic fairness, democratic oversight, and urban energy consumption.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button onclick="navigateTo('simulator')" class="px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm shadow-md transition-all flex items-center gap-2">
+                <span>Launch Interactive Simulator</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+              <button onclick="navigateTo('model')" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm border border-slate-700 transition-all">
+                Inspect Rule Matrix & Weights
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case Context & Course Themes -->
+        <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 bg-white">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="text-teal-700 font-bold text-sm mb-1">1. Equity & Social Justice</div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Where cameras are placed and whose faces are flagged determines whether surveillance protects all residents equally or disproportionately criminalizes low-income and marginalized neighborhoods.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="text-amber-700 font-bold text-sm mb-1">2. Governance & Digital Rights</div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Evaluates compliance with Philippine data protection standards (Data Privacy Act of 2012 / RA 10173), algorithmic transparency, due process appeals, and human-in-the-loop accountability.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="text-emerald-700 font-bold text-sm mb-1">3. Computing & Sustainability</div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Continuous 24/7 high-definition video streaming and cloud AI inference demand substantial electricity and data-center cooling, creating environmental trade-offs for smart cities.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stakeholders & Video Embed Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Stakeholders Card (7 cols) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Key Stakeholders in Smart City Surveillance</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Each system configuration creates distinct winners and losers across these five urban groups:
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-800 text-xs font-bold shrink-0">Citizens</span>
+              <p class="text-xs sm:text-sm text-slate-700">
+                <strong>Everyday Commuters & Residents:</strong> Benefit from safer streets and faster emergency response, but face constant biometric tracking and chilling effects on free movement and assembly.
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold shrink-0">Marginalized</span>
+              <p class="text-xs sm:text-sm text-slate-700">
+                <strong>Over-Policed & Low-Income Communities:</strong> Bear the brunt of concentrated camera deployment and higher false-positive rates in facial/gait recognition algorithms.
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold shrink-0">Government</span>
+              <p class="text-xs sm:text-sm text-slate-700">
+                <strong>Local Government Units (LGUs) & Law Enforcement:</strong> Seek measurable crime reduction and operational efficiency while navigating legal liability and public trust.
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-800 text-xs font-bold shrink-0">Vendors</span>
+              <p class="text-xs sm:text-sm text-slate-700">
+                <strong>AI & Surveillance Tech Contractors:</strong> Profit from hardware and cloud contracts; often resist public algorithmic audits to protect proprietary trade secrets.
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold shrink-0">Environment</span>
+              <p class="text-xs sm:text-sm text-slate-700">
+                <strong>Urban Power Grid & Climate Ecosystem:</strong> Absorbs the carbon footprint of continuous video transmission, cloud storage, and GPU model inference.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Required 10-12 Minute YouTube Video Placeholder (5 cols) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-600 font-semibold">Project Presentation</span>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-medium">Placeholder</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">10–12 Minute Video Walkthrough</h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Our team's recorded presentation introducing the smart city surveillance case, demonstrating the simulator, and explaining our ethical justifications.
+            </p>
+          </div>
+
+          <!-- Video Placeholder Container -->
+          <div class="aspect-video w-full rounded-xl bg-civic-900 border-2 border-dashed border-slate-600 flex flex-col items-center justify-center p-6 text-center text-white relative overflow-hidden">
+            <div class="w-12 h-12 rounded-full bg-red-600/90 flex items-center justify-center mb-3 shadow-lg">
+              <svg class="w-6 h-6 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+            <p class="text-sm font-semibold text-white">YouTube Video Embed Placeholder</p>
+            <p class="text-xs text-slate-300 mt-1 max-w-xs">
+              Replace this placeholder with an <code class="text-teal-300">&lt;iframe&gt;</code> embed of our 10–12 minute group video (all members on camera) prior to the December 20 deadline.
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
+            <p class="font-semibold">Checklist Reminder for Final Video:</p>
+            <ul class="list-disc list-inside space-y-0.5 text-amber-800">
+              <li>Duration: 10–12 minutes total</li>
+              <li>Every group member appears on camera & speaks</li>
+              <li>Covers case context, live demo, rules/evidence, and reflection</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 2: SIMULATOR                                            -->
+    <!-- ============================================================ -->
+    <section id="page-simulator" class="page-section hidden space-y-6">
+      <!-- Top Simulator Header & Reset -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-teal-700 font-semibold">Interactive Policy & Design Sandbox</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Configure the Smart City Surveillance Architecture</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Adjust the 5 technical and governance variables below. Scores update automatically from a baseline of 50 (clamped 0–100).
+          </p>
+        </div>
+        <button onclick="resetSimulator()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm border border-slate-300 transition-colors shrink-0 self-start sm:self-auto flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Reset to Baseline</span>
+        </button>
+      </div>
+
+      <!-- Main 2-Column Simulator Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- LEFT PANEL: 5 DECISION VARIABLES (6 cols) -->
+        <div class="lg:col-span-6 space-y-4" id="decision-controls-container">
+          <!-- Rendered dynamically by JS from RULES_CONFIG -->
+        </div>
+
+        <!-- RIGHT PANEL: 5 CONSEQUENCE INDICATORS & LIVE ANALYSIS (6 cols) -->
+        <div class="lg:col-span-6 space-y-6 lg:sticky lg:top-20">
+          
+          <!-- Score Gauges Card -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Consequence Indicators (0–100)</h3>
+                <p class="text-xs text-slate-500">Baseline = 50 | Higher score = stronger ethical/technical performance</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 font-mono text-xs">Rule-Based</span>
+            </div>
+
+            <!-- 5 Progress Bars Rendered Here -->
+            <div id="indicators-container" class="space-y-4"></div>
+          </div>
+
+          <!-- Active Trade-Off Alert Card -->
+          <div id="tradeoff-card" class="rounded-2xl shadow-sm border p-5 bg-amber-50/90 border-amber-300 space-y-2">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Why the Scores Changed Card -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">Why the Scores Changed</h3>
+              <span id="active-rules-count" class="text-xs font-mono px-2 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">0 active modifiers</span>
+            </div>
+            <ul id="reasons-list" class="space-y-2 text-xs sm:text-sm text-slate-700">
+              <!-- Populated dynamically by JS -->
+            </ul>
+          </div>
+
+          <!-- Who Gains, Who Loses Card -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Who Gains, Who Loses</h3>
+            <ul id="stakeholders-impact-list" class="space-y-2 text-xs sm:text-sm text-slate-700">
+              <!-- Populated dynamically by JS -->
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 3: HOW THE MODEL WORKS                                  -->
+    <!-- ============================================================ -->
+    <section id="page-model" class="page-section hidden space-y-8">
+      
+      <!-- Methodology & Formula Explanation -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-mono uppercase tracking-wider text-teal-700 font-semibold">Transparent Rule Engine</span>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">Draft Weights — Research Evidence Pending</span>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900">How the Rule-Based Ethics Model Works</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Unlike black-box AI scoring or pre-written branching stories, this simulator uses a deterministic, additive rule matrix. Every consequence indicator starts at a neutral baseline of <strong>50</strong>. When you select options across the 5 decision variables, individual rule weights and cross-variable interaction bonuses/penalties are summed and clamped between <strong>0 and 100</strong>.
+        </p>
+
+        <!-- Mathematical Formula Box -->
+        <div class="p-4 rounded-xl bg-civic-900 text-slate-100 font-mono text-xs sm:text-sm overflow-x-auto">
+          Score(i) = clamp( 50 + &Sigma; DecisionWeight(d, i) + &Sigma; InteractionEffect(k, i), 0, 100 )
+        </div>
+
+        <!-- Disclaimer Box -->
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900">
+          <strong>Methodological Disclaimer:</strong> The numerical weights (+5 to &minus;25) shown below are <em>illustrative model parameters</em> calibrated to represent directional ethical trade-offs documented in surveillance studies, algorithmic fairness research, and Philippine privacy law (RA 10173). They are designed to clarify value tensions rather than predict exact statistical outcomes.
+        </div>
+      </div>
+
+      <!-- Full Decision-to-Indicator Weight Matrix Table -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-6 border-b border-slate-200">
+          <h3 class="text-lg font-bold text-slate-900">Decision-to-Indicator Weight Matrix</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            Exact point adjustments added to the baseline score of 50 for each option, along with placeholders for our team's literature citations.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-3.5 px-4 font-bold">Decision Variable & Option</th>
+                <th class="py-3.5 px-3 font-bold text-center">Equity</th>
+                <th class="py-3.5 px-3 font-bold text-center">Governance</th>
+                <th class="py-3.5 px-3 font-bold text-center">Sustainability</th>
+                <th class="py-3.5 px-3 font-bold text-center">Privacy</th>
+                <th class="py-3.5 px-3 font-bold text-center">Safety Efficacy</th>
+                <th class="py-3.5 px-4 font-bold">Evidence & Justification</th>
+              </tr>
+            </thead>
+            <tbody id="weight-matrix-tbody" class="divide-y divide-slate-200">
+              <!-- Populated dynamically by JS so the table always matches the actual code weights -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4 Variable Interactions Section -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-teal-700 font-semibold">Non-Linear System Dynamics</span>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">Variable Interactions (4 Cross-Variable Rules)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            In real socio-technical systems, ethical risks compound when certain technologies and governance choices are combined. Our model implements four distinct variable interactions:
+          </p>
+        </div>
+
+        <div id="interactions-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 4: REFERENCES, AI USE, AND CONTRIBUTIONS                -->
+    <!-- ============================================================ -->
+    <section id="page-references" class="page-section hidden space-y-8">
+      
+      <!-- Section A: Academic & Legal References -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold text-slate-900">A. Academic, Legal, and Policy References</h2>
+          <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-800 text-xs font-medium">APA 7th Placeholders</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Core legal statutes, algorithmic fairness studies, and green computing sources grounding our simulator rules (to be expanded as research completes):
+        </p>
+
+        <ul class="space-y-3 text-xs sm:text-sm text-slate-700 bg-slate-50 p-5 rounded-xl border border-slate-200">
+          <li class="pl-6 -indent-6">
+            <strong>[Legal / Privacy]</strong> Republic Act No. 10173. (2012). <em>Data Privacy Act of 2012</em>. Official Gazette of the Republic of the Philippines. <span class="text-amber-700 font-mono text-xs">[Add specific NPC Circulars on CCTV & Biometrics]</span>
+          </li>
+          <li class="pl-6 -indent-6">
+            <strong>[Algorithmic Bias & Equity]</strong> Buolamwini, J., & Gebru, T. (2018). Gender shades: Intersectional accuracy disparities in commercial gender classification. <em>Proceedings of Machine Learning Research</em>, 81, 77–91. <span class="text-amber-700 font-mono text-xs">[Placeholder: Link to Interaction 1 justification]</span>
+          </li>
+          <li class="pl-6 -indent-6">
+            <strong>[Smart City Governance]</strong> <span class="text-amber-700 font-mono">[Placeholder: Insert citation on Philippine LGU CCTV ordinances / Manila or Quezon City smart surveillance deployments & human-in-the-loop oversight]</span>
+          </li>
+          <li class="pl-6 -indent-6">
+            <strong>[Computing & Sustainability]</strong> <span class="text-amber-700 font-mono">[Placeholder: Insert citation on energy consumption of continuous video analytics, cloud inference vs. edge AI / solar microgrids]</span>
+          </li>
+          <li class="pl-6 -indent-6">
+            <strong>[Ethical Frameworks]</strong> <span class="text-amber-700 font-mono">[Placeholder: Insert citation on Utilitarian public safety arguments vs. Kantian/Deontological privacy rights & ACM Code of Ethics]</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Section B: AI Use Disclosure -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">B. Generative AI Use Disclosure</h2>
+        <p class="text-xs sm:text-sm text-slate-600">
+          In accordance with course academic integrity guidelines, our group documents all generative AI assistance below:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-slate-900">How AI Was Used (Scaffolding & Code)</h3>
+            <p class="text-slate-600 leading-relaxed">
+              Generative AI (Gemini) was used to generate the initial HTML5, Tailwind CSS, and vanilla JavaScript single-page architecture, responsive UI components, and dynamic DOM rendering logic for the simulator.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200 space-y-1.5">
+            <h3 class="font-bold text-teal-950">Human Verification & Ethical Authorship</h3>
+            <p class="text-teal-900 leading-relaxed">
+              All decision variables, ethical frameworks (Deontology, Utilitarianism, RA 10173), rule weights, interaction logic, and academic citations are authored, debated, and verified by the student group members. No AI-generated text is used to compute live simulator judgments.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section C: Team Member Contributions -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-6 sm:p-8 border-b border-slate-200">
+          <h2 class="text-xl font-bold text-slate-900">C. Team Member Contributions & Video Roles</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            Placeholder roster for group member responsibilities across research, simulator modeling, web development, and the 10–12 minute video presentation.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-3.5 px-5 font-bold">Member Name</th>
+                <th class="py-3.5 px-5 font-bold">Primary Role</th>
+                <th class="py-3.5 px-5 font-bold">Model & Research Contribution</th>
+                <th class="py-3.5 px-5 font-bold">Video Presentation Segment</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-3.5 px-5 font-semibold text-slate-900">[Member 1 Name]</td>
+                <td class="py-3.5 px-5 text-slate-600">Project Lead & Web Developer</td>
+                <td class="py-3.5 px-5 text-slate-600">HTML/CSS/JS simulator engine, GitHub Pages deployment, governance rules</td>
+                <td class="py-3.5 px-5 text-slate-600">Introduces case context & demonstrates Simulator UI (0:00–3:00)</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-semibold text-slate-900">[Member 2 Name]</td>
+                <td class="py-3.5 px-5 text-slate-600">Privacy & Legal Researcher</td>
+                <td class="py-3.5 px-5 text-slate-600">Data Privacy Act (RA 10173) analysis, biometric scope & oversight weights</td>
+                <td class="py-3.5 px-5 text-slate-600">Explains Privacy & Governance trade-offs + Interactions 2 & 4 (3:00–6:00)</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-semibold text-slate-900">[Member 3 Name]</td>
+                <td class="py-3.5 px-5 text-slate-600">Equity & AI Bias Researcher</td>
+                <td class="py-3.5 px-5 text-slate-600">Algorithmic fairness literature, deployment zone & Interaction 1 weights</td>
+                <td class="py-3.5 px-5 text-slate-600">Explains Equity & Social Justice impacts on marginalized groups (6:00–9:00)</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-semibold text-slate-900">[Member 4 Name]</td>
+                <td class="py-3.5 px-5 text-slate-600">Sustainability & Ethics Lead</td>
+                <td class="py-3.5 px-5 text-slate-600">Green computing/edge AI metrics, Interaction 3 weights, ethical synthesis</td>
+                <td class="py-3.5 px-5 text-slate-600">Explains Sustainability & concluding ethical reflection (9:00–11:30)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>Technology and Society Ethics Simulator — Smart City Surveillance Case Study</p>
+      <p class="font-mono">Static HTML/CSS/JS • GitHub Pages Ready</p>
+    </div>
+  </footer>
+
+  <!-- ==================== RULE-BASED SIMULATOR ENGINE (VANILLA JS) ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * 1. INDICATOR DEFINITIONS (5 Consequence Dimensions)
+     *    Covers: Equity, Governance, Sustainability + Privacy & Public Safety Efficacy
+     * ============================================================================
+     */
+    const INDICATORS = [
+      {
+        id: 'equity',
+        name: 'Equity & Social Justice',
+        category: 'Equity',
+        description: 'Measures fair treatment across neighborhoods and demographic groups without algorithmic discrimination.'
+      },
+      {
+        id: 'governance',
+        name: 'Governance & Accountability',
+        category: 'Technology Governance',
+        description: 'Measures democratic oversight, algorithmic transparency, auditability, and citizen appeal rights.'
+      },
+      {
+        id: 'sustainability',
+        name: 'Environmental Sustainability',
+        category: 'Computing & Sustainability',
+        description: 'Measures energy efficiency and carbon footprint of camera hardware, data transmission, and AI servers.'
+      },
+      {
+        id: 'privacy',
+        name: 'Privacy & Digital Rights',
+        category: 'Privacy & Data Rights',
+        description: 'Measures compliance with data minimization and protection against mass biometric tracking (RA 10173).'
+      },
+      {
+        id: 'safety',
+        name: 'Public Safety Efficacy',
+        category: 'Cybersecurity & AI Performance',
+        description: 'Measures operational speed and effectiveness in detecting genuine safety threats and emergencies.'
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 2. DECISION VARIABLES & RULE WEIGHTS
+     *    Students can easily edit numbers, descriptions, and [Citation] placeholders here.
+     *    Baseline for every indicator is 50.
+     * ============================================================================
+     */
+    const DECISIONS = [
+      {
+        id: 'zone',
+        title: '1. Deployment Zone',
+        subtitle: 'Where are AI surveillance cameras installed across the city?',
+        defaultOption: 'transit',
+        options: [
+          {
+            id: 'hotspots',
+            label: 'High-Crime Hotspots Only',
+            desc: 'Concentrated in designated high-incident districts.',
+            effects: { equity: -10, governance: 0, sustainability: +10, privacy: +5, safety: +10 },
+            reason: 'Focusing cameras on designated hotspots reduces city-wide power draw (+10 Sustainability) and boosts local deterrence (+10 Safety), but risks over-policing low-income neighborhoods (-10 Equity).',
+            stakeholderNote: 'Police gain targeted monitoring, while residents in designated hotspots face disproportionate scrutiny.',
+            citation: '[Citation Needed: Predictive policing & spatial concentration bias studies]'
+          },
+          {
+            id: 'transit',
+            label: 'Transit & Commercial Hubs',
+            desc: 'Deployed at train stations, major intersections, and public plazas.',
+            effects: { equity: +5, governance: +5, sustainability: 0, privacy: 0, safety: +5 },
+            reason: 'Placing cameras in shared public transit hubs treats commuters more evenly (+5 Equity) and aligns with standard public safety expectations (+5 Governance, +5 Safety).',
+            stakeholderNote: 'Daily commuters gain safer transit hubs without singling out specific residential communities.',
+            citation: '[Citation Needed: Urban transit security & proportionality guidelines]'
+          },
+          {
+            id: 'citywide',
+            label: 'City-Wide Blanket Coverage',
+            desc: 'Continuous camera grid across residential streets, parks, and alleys.',
+            effects: { equity: -5, governance: -5, sustainability: -15, privacy: -20, safety: +15 },
+            reason: 'Ubiquitous city-wide coverage maximizes incident visibility (+15 Safety), but eliminates anonymous public spaces (-20 Privacy) and requires massive 24/7 network energy (-15 Sustainability).',
+            stakeholderNote: 'Law enforcement gains total visibility, while everyday citizens lose anonymity across public life.',
+            citation: '[Citation Needed: Mass surveillance chilling effects & urban sensor energy load]'
+          }
+        ]
+      },
+      {
+        id: 'dataScope',
+        title: '2. Biometric & Data Scope',
+        subtitle: 'What level of personal data does the computer vision model extract?',
+        defaultOption: 'anonymized',
+        options: [
+          {
+            id: 'anonymized',
+            label: 'Anonymized Motion / Crowd Count',
+            desc: 'Detects crowd density, traffic flow, and abandoned objects without identity.',
+            effects: { equity: +10, governance: +5, sustainability: +10, privacy: +20, safety: -5 },
+            reason: 'Edge-blurred crowd analytics upholds data minimization (+20 Privacy, +10 Equity) and requires less compute (+10 Sustainability), though it cannot identify specific suspects (-5 Safety).',
+            stakeholderNote: 'Citizens retain biometric privacy, while police must rely on traditional investigation to identify suspects.',
+            citation: '[Citation Needed: RA 10173 Data Minimization Principle & Privacy-by-Design]'
+          },
+          {
+            id: 'facial',
+            label: 'Live Facial Recognition (FRT)',
+            desc: 'Scans every face in real time against police watchlists.',
+            effects: { equity: -15, governance: -5, sustainability: -10, privacy: -20, safety: +15 },
+            reason: 'Live facial recognition speeds up watchlist matches (+15 Safety), but introduces demographic false-positive disparities (-15 Equity) and intrusive biometric capture (-20 Privacy).',
+            stakeholderNote: 'Tech vendors and police gain automated tracking, while marginalized groups face higher misidentification risk.',
+            citation: '[Citation Needed: Buolamwini & Gebru (2018) on FRT demographic error rates]'
+          },
+          {
+            id: 'behavioral',
+            label: 'Behavioral & Gait Profiling',
+            desc: 'AI predicts "suspicious" posture, loitering, or emotional distress.',
+            effects: { equity: -20, governance: -10, sustainability: -10, privacy: -15, safety: +5 },
+            reason: 'Predictive gait/behavior scoring relies on subjective, biased training labels (-20 Equity, -10 Governance) and invasive profiling (-15 Privacy) with high false-alarm rates (+5 Safety).',
+            stakeholderNote: 'Neurodivergent, disabled, and marginalized residents risk being flagged as "anomalous" without committing a crime.',
+            citation: '[Citation Needed: Critique of predictive behavioral AI & EU AI Act prohibitions]'
+          }
+        ]
+      },
+      {
+        id: 'oversight',
+        title: '3. Human Oversight & Appeals',
+        subtitle: 'How are AI alerts verified and how can citizens contest errors?',
+        defaultOption: 'hitl',
+        options: [
+          {
+            id: 'automated',
+            label: 'Automated Alerts Only',
+            desc: 'AI flags trigger immediate police dispatch with no human verification.',
+            effects: { equity: -10, governance: -20, sustainability: +5, privacy: -5, safety: +5 },
+            reason: 'Full automation lowers staffing overhead (+5 Sustainability) and speeds dispatch (+5 Safety), but removes human accountability and due process (-20 Governance, -10 Equity).',
+            stakeholderNote: 'LGUs save on operator staffing, while citizens face wrongful stops with no clear appeal channel.',
+            citation: '[Citation Needed: Automation bias & RA 10173 automated decision-making rights]'
+          },
+          {
+            id: 'hitl',
+            label: 'Human-in-the-Loop Verification',
+            desc: 'Trained operators review every AI flag before field officers respond.',
+            effects: { equity: +5, governance: +10, sustainability: 0, privacy: +5, safety: +5 },
+            reason: 'Requiring trained operator sign-off filters out obvious AI false positives (+10 Governance, +5 Equity) while maintaining timely response (+5 Safety).',
+            stakeholderNote: 'Citizens gain a basic safeguard against glaring AI errors, though internal police reviews remain opaque.',
+            citation: '[Citation Needed: Human-in-the-loop AI governance standards]'
+          },
+          {
+            id: 'independent',
+            label: 'Independent Oversight Board + Appeals',
+            desc: 'Operator review plus an external civilian board and citizen redress portal.',
+            effects: { equity: +15, governance: +20, sustainability: -5, privacy: +10, safety: 0 },
+            reason: 'Independent civilian oversight and formal citizen appeals maximize institutional accountability (+20 Governance, +15 Equity) and enforce strict data deletion (+10 Privacy).',
+            stakeholderNote: 'Citizens and civil society gain enforceable due process rights; government agencies accept external checks.',
+            citation: '[Citation Needed: Democratic oversight of public surveillance & due process]'
+          }
+        ]
+      },
+      {
+        id: 'transparency',
+        title: '4. Algorithmic Transparency',
+        subtitle: 'Are model accuracy metrics, vendors, and audit logs open to the public?',
+        defaultOption: 'blackbox',
+        options: [
+          {
+            id: 'blackbox',
+            label: 'Proprietary Black Box',
+            desc: 'Vendor code, training datasets, and error rates are protected trade secrets.',
+            effects: { equity: -10, governance: -20, sustainability: 0, privacy: -10, safety: 0 },
+            reason: 'Shielding vendor models behind trade secrecy prevents independent bias testing (-10 Equity) and blocks public scrutiny of data handling (-20 Governance, -10 Privacy).',
+            stakeholderNote: 'Tech vendors protect intellectual property, while citizens and researchers cannot verify system fairness.',
+            citation: '[Citation Needed: Algorithmic black box & public procurement accountability]'
+          },
+          {
+            id: 'audit',
+            label: 'Public Audit & Accuracy Logs',
+            desc: 'Mandatory third-party bias audits, public signage, and open accuracy reports.',
+            effects: { equity: +10, governance: +20, sustainability: 0, privacy: +10, safety: +5 },
+            reason: 'Publishing third-party audit logs exposes demographic error gaps (+10 Equity), informs citizens of data collection (+10 Privacy), and builds public trust (+20 Governance).',
+            stakeholderNote: 'Researchers, watchdogs, and citizens can audit performance; vendors must meet higher quality standards.',
+            citation: '[Citation Needed: Algorithmic Impact Assessments & NPC transparency rules]'
+          }
+        ]
+      },
+      {
+        id: 'infrastructure',
+        title: '5. Infrastructure & Power',
+        subtitle: 'How is video processed and powered across the urban network?',
+        defaultOption: 'cloud',
+        options: [
+          {
+            id: 'cloud',
+            label: '24/7 Cloud Streaming + Grid Power',
+            desc: 'Raw HD video streams continuously to centralized data centers on fossil-heavy grid.',
+            effects: { equity: 0, governance: -5, sustainability: -25, privacy: -10, safety: +5 },
+            reason: 'Centralized cloud streaming enables cross-city video correlation (+5 Safety), but consumes heavy bandwidth/data-center energy (-25 Sustainability) and creates a central breach target (-10 Privacy).',
+            stakeholderNote: 'Cloud providers gain recurring storage contracts, while the urban power grid and data security bear high risks.',
+            citation: '[Citation Needed: Data center carbon footprint & centralized biometric breach risks]'
+          },
+          {
+            id: 'edge',
+            label: 'Edge AI Processing + Solar Microgrids',
+            desc: 'Cameras process video locally on-device with solar battery units; raw video discarded.',
+            effects: { equity: +5, governance: +5, sustainability: +25, privacy: +15, safety: 0 },
+            reason: 'On-device edge processing discards raw footage immediately (+15 Privacy) and cuts data-center emissions via solar power (+25 Sustainability), remaining resilient during brownouts (+5 Equity).',
+            stakeholderNote: 'The urban environment benefits from clean energy, and citizens face lower risk of centralized data leaks.',
+            citation: '[Citation Needed: Green computing, Edge AI efficiency & local data minimization]'
+          }
+        ]
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 3. FOUR VARIABLE INTERACTIONS (Cross-Variable Rules)
+     *    Each interaction involves a distinct pair of variables.
+     * ============================================================================
+     */
+    const INTERACTIONS = [
+      {
+        id: 'int1',
+        title: 'Interaction 1: Pervasive Biometric Dragnet',
+        pairLabel: 'Deployment Zone (City-Wide) + Data Scope (Live Facial Recognition)',
+        condition: (state) => state.zone === 'citywide' && state.dataScope === 'facial',
+        effects: { equity: -15, privacy: -15 },
+        formulaText: 'IF Zone == "City-Wide" AND Data == "Live Facial Recognition" → Equity -15, Privacy -15',
+        explanation: 'Combining city-wide camera coverage with real-time facial recognition eliminates all anonymous public spaces and compounds demographic false-positive harms across the entire population.',
+        justificationPlaceholder: '[Placeholder: Insert literature on compounding harms of ubiquitous FRT in public spaces & proportionality under RA 10173]'
+      },
+      {
+        id: 'int2',
+        title: 'Interaction 2: Meaningful Democratic Accountability',
+        pairLabel: 'Transparency (Public Audit Logs) + Oversight (Independent Board)',
+        condition: (state) => state.transparency === 'audit' && state.oversight === 'independent',
+        effects: { governance: +15, equity: +10 },
+        formulaText: 'IF Transparency == "Public Audit" AND Oversight == "Independent Board" → Governance +15, Equity +10',
+        explanation: 'An independent oversight board can only hold agencies accountable when audit logs are transparent; together, they empower civil society to detect and correct discriminatory policing.',
+        justificationPlaceholder: '[Placeholder: Insert institutional governance literature on transparency + enforceable redress mechanisms]'
+      },
+      {
+        id: 'int3',
+        title: 'Interaction 3: Privacy-by-Design Green Architecture',
+        pairLabel: 'Infrastructure (Edge + Solar) + Data Scope (Anonymized Motion)',
+        condition: (state) => state.infrastructure === 'edge' && state.dataScope === 'anonymized',
+        effects: { sustainability: +10, privacy: +10 },
+        formulaText: 'IF Infrastructure == "Edge + Solar" AND Data == "Anonymized" → Sustainability +10, Privacy +10',
+        explanation: 'Processing lightweight anonymized crowd counts directly on solar-powered edge cameras eliminates cloud video transmission completely, maximizing both energy savings and zero-retention privacy.',
+        justificationPlaceholder: '[Placeholder: Insert green computing & edge-AI privacy-by-design engineering benchmarks]'
+      },
+      {
+        id: 'int4',
+        title: 'Interaction 4: Unchecked Algorithmic Profiling',
+        pairLabel: 'Oversight (Automated Alerts Only) + Data Scope (Behavioral Profiling)',
+        condition: (state) => state.oversight === 'automated' && state.dataScope === 'behavioral',
+        effects: { governance: -15, equity: -10 },
+        formulaText: 'IF Oversight == "Automated Only" AND Data == "Behavioral Profiling" → Governance -15, Equity -10',
+        explanation: 'Dispatching police automatically based on opaque "suspicious behavior" predictions violates due process and amplifies subjective bias against marginalized groups without human scrutiny.',
+        justificationPlaceholder: '[Placeholder: Insert RA 10173 Section 16(c) rights on automated processing & algorithmic due process]'
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 4. APPLICATION STATE & CORE SIMULATION ENGINE
+     * ============================================================================
+     */
+    const BASELINE_SCORE = 50;
+    let currentState = {};
+
+    // Initialize default state from DECISIONS config
+    function initDefaultState() {
+      DECISIONS.forEach(dec => {
+        currentState[dec.id] = dec.defaultOption;
+      });
+    }
+
+    // Clamp helper (0 to 100)
+    function clamp(val, min = 0, max = 100) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    // Format signed number (+10, -15, 0)
+    function formatDelta(num) {
+      if (num > 0) return `+${num}`;
+      if (num < 0) return `${num}`;
+      return '0';
+    }
+
+    // Calculate scores, active reasons, triggered interactions, and stakeholder impacts
+    function evaluateModel() {
+      const scores = {
+        equity: BASELINE_SCORE,
+        governance: BASELINE_SCORE,
+        sustainability: BASELINE_SCORE,
+        privacy: BASELINE_SCORE,
+        safety: BASELINE_SCORE
+      };
+
+      const reasons = [];
+      const stakeholderNotes = [];
+      let activeModifiersCount = 0;
+
+      // 1. Apply individual decision weights
+      DECISIONS.forEach(dec => {
+        const selectedOpt = dec.options.find(o => o.id === currentState[dec.id]);
+        if (!selectedOpt) return;
+
+        Object.keys(scores).forEach(indKey => {
+          const delta = selectedOpt.effects[indKey] || 0;
+          scores[indKey] += delta;
+          if (delta !== 0) activeModifiersCount++;
+        });
+
+        reasons.push({
+          type: 'decision',
+          title: `${dec.title.replace(/^\d+\.\s*/, '')}: ${selectedOpt.label}`,
+          text: selectedOpt.reason
+        });
+
+        stakeholderNotes.push(selectedOpt.stakeholderNote);
+      });
+
+      // 2. Apply cross-variable interactions
+      INTERACTIONS.forEach(inter => {
+        if (inter.condition(currentState)) {
+          Object.keys(inter.effects).forEach(indKey => {
+            const delta = inter.effects[indKey] || 0;
+            scores[indKey] += delta;
+            if (delta !== 0) activeModifiersCount++;
+          });
+
+          reasons.push({
+            type: 'interaction',
+            title: `⚡ ${inter.title}`,
+            text: inter.explanation
+          });
+        }
+      });
+
+      // 3. Clamp final scores between 0 and 100
+      Object.keys(scores).forEach(k => {
+        scores[k] = clamp(scores[k], 0, 100);
+      });
+
+      return { scores, reasons, stakeholderNotes, activeModifiersCount };
+    }
+
+    /**
+     * ============================================================================
+     * 5. UI RENDERING FUNCTIONS
+     * ============================================================================
+     */
+
+    // Render left-panel decision radio cards (called once on load, updated on reset)
+    function renderDecisionControls() {
+      const container = document.getElementById('decision-controls-container');
+      container.innerHTML = DECISIONS.map(dec => `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">${dec.title}</h3>
+            <p class="text-xs text-slate-500">${dec.subtitle}</p>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5">
+            ${dec.options.map(opt => {
+              const checked = currentState[dec.id] === opt.id ? 'checked' : '';
+              return `
+                <label class="option-card cursor-pointer block">
+                  <input type="radio" name="${dec.id}" value="${opt.id}" ${checked}
+                    onchange="handleDecisionChange('${dec.id}', '${opt.id}')"
+                    class="sr-only" />
+                  <div class="p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 transition-all flex items-start gap-3">
+                    <span class="radio-dot w-4 h-4 mt-0.5 rounded-full border-2 border-slate-400 flex items-center justify-center shrink-0 transition-colors"></span>
+                    <div class="space-y-0.5">
+                      <div class="text-xs sm:text-sm font-semibold text-slate-900">${opt.label}</div>
+                      <div class="text-xs text-slate-500 leading-snug">${opt.desc}</div>
+                    </div>
+                  </div>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Get bar color & qualitative badge based on 0-100 score
+    function getScoreVisuals(score) {
+      if (score >= 70) {
+        return {
+          barClass: 'bg-teal-600',
+          badgeClass: 'bg-teal-100 text-teal-800',
+          label: 'Strong'
+        };
+      } else if (score >= 45) {
+        return {
+          barClass: 'bg-amber-500',
+          badgeClass: 'bg-amber-100 text-amber-800',
+          label: 'Moderate / Mixed'
+        };
+      } else {
+        return {
+          barClass: 'bg-rose-600',
+          badgeClass: 'bg-rose-100 text-rose-800',
+          label: 'Critical Risk'
+        };
+      }
+    }
+
+    // Update right-panel gauges & dynamic ethical analysis cards
+    function updateSimulatorUI() {
+      const { scores, reasons, stakeholderNotes, activeModifiersCount } = evaluateModel();
+
+      // 1. Render 5 Indicator Bars
+      const indContainer = document.getElementById('indicators-container');
+      indContainer.innerHTML = INDICATORS.map(ind => {
+        const val = scores[ind.id];
+        const vis = getScoreVisuals(val);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs sm:text-sm font-bold text-slate-900">${ind.name}</span>
+                <span class="hidden sm:inline-block ml-1.5 text-[11px] font-mono text-slate-400">(${ind.category})</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${vis.badgeClass}">${vis.label}</span>
+                <span class="font-mono text-sm sm:text-base font-extrabold text-slate-900 w-9 text-right">${val}</span>
+              </div>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+              <div class="gauge-fill h-full rounded-full ${vis.barClass}" style="width: ${val}%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500">${ind.description}</p>
+          </div>
+        `;
+      }).join('');
+
+      // 2. Render Active Trade-Off Alert (Highest vs Lowest indicator)
+      const sorted = INDICATORS.map(ind => ({ ...ind, score: scores[ind.id] }))
+        .sort((a, b) => b.score - a.score);
+      const highest = sorted[0];
+      const lowest = sorted[sorted.length - 1];
+      const spread = highest.score - lowest.score;
+
+      const tradeoffCard = document.getElementById('tradeoff-card');
+      tradeoffCard.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono uppercase tracking-wider font-bold text-amber-900">Active Ethical Trade-Off</span>
+          <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-amber-200/80 text-amber-950">Spread: ${spread} pts</span>
+        </div>
+        <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+          Your current setup prioritizes <strong>${highest.name} (${highest.score}/100)</strong> at the expense of <strong>${lowest.name} (${lowest.score}/100)</strong>.
+          ${spread >= 25
+            ? `This sharp gap illustrates a core ethical tension: boosting ${highest.category.toLowerCase()} through these settings directly erodes ${lowest.category.toLowerCase()}. Try adjusting data scope or oversight to balance utilitarian outcomes against deontological rights.`
+            : `Your configuration maintains a relatively balanced profile across dimensions, though no single setup achieves 100 across all competing values.`
+          }
+        </p>
+      `;
+
+      // 3. Render Why the Scores Changed
+      document.getElementById('active-rules-count').textContent = `${reasons.length} active rules`;
+      const reasonsList = document.getElementById('reasons-list');
+      reasonsList.innerHTML = reasons.map(r => `
+        <li class="p-3 rounded-xl ${r.type === 'interaction' ? 'bg-teal-50 border border-teal-200' : 'bg-slate-50 border border-slate-200/70'}">
+          <div class="font-bold text-slate-900 text-xs mb-0.5">${r.title}</div>
+          <div class="text-xs text-slate-600 leading-relaxed">${r.text}</div>
+        </li>
+      `).join('');
+
+      // 4. Render Who Gains, Who Loses
+      const stakeList = document.getElementById('stakeholders-impact-list');
+      stakeList.innerHTML = stakeholderNotes.map(note => `
+        <li class="flex items-start gap-2.5 text-xs text-slate-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-teal-600 mt-1.5 shrink-0"></span>
+          <span>${note}</span>
+        </li>
+      `).join('');
+    }
+
+    // Render Page 3 Weight Matrix Table & Interactions Cards directly from JS config
+    function renderModelDocumentation() {
+      const tbody = document.getElementById('weight-matrix-tbody');
+      let rowsHtml = '';
+
+      DECISIONS.forEach(dec => {
+        dec.options.forEach((opt, idx) => {
+          const formatCell = (val) => {
+            if (val > 0) return `<span class="font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">+${val}</span>`;
+            if (val < 0) return `<span class="font-mono font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded">${val}</span>`;
+            return `<span class="font-mono text-slate-400">0</span>`;
+          };
+
+          rowsHtml += `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4">
+                ${idx === 0 ? `<div class="text-[11px] font-mono uppercase text-teal-700 font-semibold">${dec.title}</div>` : ''}
+                <div class="font-semibold text-slate-900">${opt.label}</div>
+              </td>
+              <td class="py-3 px-3 text-center">${formatCell(opt.effects.equity)}</td>
+              <td class="py-3 px-3 text-center">${formatCell(opt.effects.governance)}</td>
+              <td class="py-3 px-3 text-center">${formatCell(opt.effects.sustainability)}</td>
+              <td class="py-3 px-3 text-center">${formatCell(opt.effects.privacy)}</td>
+              <td class="py-3 px-3 text-center">${formatCell(opt.effects.safety)}</td>
+              <td class="py-3 px-4 text-xs text-slate-600 max-w-xs">
+                <p>${opt.reason}</p>
+                <span class="inline-block mt-1 text-amber-700 font-mono text-[11px]">${opt.citation}</span>
+              </td>
+            </tr>
+          `;
+        });
+      });
+      tbody.innerHTML = rowsHtml;
+
+      // Render 4 Interaction Cards on Page 3
+      const interContainer = document.getElementById('interactions-list-container');
+      interContainer.innerHTML = INTERACTIONS.map(inter => `
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="text-xs font-mono font-semibold text-teal-700">${inter.pairLabel}</div>
+            <h4 class="text-base font-bold text-slate-900">${inter.title}</h4>
+            <div class="p-2.5 rounded-lg bg-civic-900 text-teal-300 font-mono text-xs">
+              ${inter.formulaText}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${inter.explanation}</p>
+          </div>
+          <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-800 font-mono">
+            ${inter.justificationPlaceholder}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * ============================================================================
+     * 6. EVENT HANDLERS & NAVIGATION ROUTING
+     * ============================================================================
+     */
+    function handleDecisionChange(decisionId, optionId) {
+      currentState[decisionId] = optionId;
+      updateSimulatorUI();
+    }
+
+    function resetSimulator() {
+      initDefaultState();
+      renderDecisionControls();
+      updateSimulatorUI();
+    }
+
+    // Switch between the 4 required pages & update URL hash
+    function navigateTo(pageId) {
+      const validPages = ['home', 'simulator', 'model', 'references'];
+      if (!validPages.includes(pageId)) pageId = 'home';
+
+      // Hide all pages, show target page
+      validPages.forEach(id => {
+        const section = document.getElementById(`page-${id}`);
+        const btn = document.getElementById(`nav-${id}`);
+        if (id === pageId) {
+          section.classList.remove('hidden');
+          btn.classList.remove('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+          btn.classList.add('bg-teal-600', 'text-white');
+        } else {
+          section.classList.add('hidden');
+          btn.classList.remove('bg-teal-600', 'text-white');
+          btn.classList.add('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+        }
+      });
+
+      // Update hash cleanly without triggering page reload
+      history.replaceState(null, '', `#${pageId}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialize everything on window load
+    window.addEventListener('DOMContentLoaded', () => {
+      initDefaultState();
+      renderDecisionControls();
+      updateSimulatorUI();
+      renderModelDocumentation();
+
+      // Support direct hash links (e.g., index.html#simulator)
+      const initialHash = window.location.hash.replace('#', '');
+      if (['home', 'simulator', 'model', 'references'].includes(initialHash)) {
+        navigateTo(initialHash);
+      }
+    });
+  </script>
+</body>
+</html>
