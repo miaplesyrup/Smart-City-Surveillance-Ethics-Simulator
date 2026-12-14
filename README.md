@@ -1,1 +1,1 @@
-# IS_214_final_project
+# Smart City Surveillance Ethics Simulator
