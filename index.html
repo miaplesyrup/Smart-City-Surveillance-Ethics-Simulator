@@ -76,7 +76,7 @@
         </div>
       </div>
 
-      <!-- Group Name & Participating Members (Required on Page 1) -->
+      <!-- Group Name & Participating Members -->
       <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
@@ -420,7 +420,7 @@
         </ul>
       </div>
 
-      <!-- Generative AI Use Disclosure (Includes Tools, Tasks, and Verification) -->
+      <!-- Generative AI Use Disclosure -->
       <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-2">
         <h3 class="text-lg font-bold text-slate-900">Declaration of Generative AI Use</h3>
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -431,7 +431,7 @@
         </p>
       </div>
 
-      <!-- Group Contributions Table (Matches Rubric Video Order) -->
+      <!-- Group Contributions Table -->
       <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-x-auto">
         <h3 class="text-lg font-bold text-slate-900 mb-4">Group Member Contributions &amp; Video Walkthrough Order</h3>
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -482,7 +482,6 @@
        SIMULATOR RULE ENGINE & INTERACTIVITY (JAVASCRIPT)
        ========================================================= -->
   <script>
-    // 1. INDICATORS (6 total, all "higher is better", baseline = 50)
     const INDICATORS = [
       { id: 'equity', name: 'Equity of Impact', domain: 'Equity & Social Justice', desc: 'Whether surveillance and false matches fall evenly across residents.' },
       { id: 'security', name: 'Data Security', domain: 'Cybersecurity', desc: 'Protection of stored surveillance footage from breaches and misuse.' },
@@ -492,7 +491,6 @@
       { id: 'sustainability', name: 'Environmental Sustainability', domain: 'Computing & Sustainability', desc: 'Energy, storage, bandwidth, and hardware e-waste footprint.' }
     ];
 
-    // 2. DECISION VARIABLES (6 total, 3 options each)
     const VARIABLES = [
       {
         id: 'placement',
@@ -664,7 +662,6 @@
       }
     ];
 
-    // 3. CROSS-VARIABLE INTERACTIONS (5 total with full rubric metadata)
     const INTERACTIONS = [
       {
         id: 'int1',
