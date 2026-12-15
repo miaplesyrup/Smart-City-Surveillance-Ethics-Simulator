@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matanglaya City AI Surveillance Ethics Simulator | IS 201</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .tab-active {
+      border-bottom: 3px solid #2563eb;
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+    .bar-transition {
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.35s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between h-auto py-3 gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          M
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Matanglaya City Surveillance</h1>
+          <p class="text-xs text-slate-500">IS 201 Technology &amp; Society Ethics Simulator</p>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap gap-1 sm:gap-2 text-sm">
+        <button onclick="switchPage('home')" id="nav-home" class="px-3 py-2 text-slate-600 hover:text-blue-600 transition tab-active">
+          1. Home
+        </button>
+        <button onclick="switchPage('simulator')" id="nav-simulator" class="px-3 py-2 text-slate-600 hover:text-blue-600 transition">
+          2. Simulator
+        </button>
+        <button onclick="switchPage('model')" id="nav-model" class="px-3 py-2 text-slate-600 hover:text-blue-600 transition">
+          3. How the Model Works
+        </button>
+        <button onclick="switchPage('references')" id="nav-references" class="px-3 py-2 text-slate-600 hover:text-blue-600 transition">
+          4. References &amp; Team
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- =========================================================
+         PAGE 1: HOME
+         ========================================================= -->
+    <section id="page-home" class="space-y-8">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl p-6 sm:p-10 shadow-lg">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold tracking-wide uppercase mb-4">
+          Case Scenario &middot; Philippine Smart City Governance
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-4">
+          AI Cameras Across Public Spaces in Matanglaya City
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-6">
+          To combat street crime and improve emergency response, the local government of <strong>Matanglaya City</strong> plans to deploy an AI-powered CCTV network across streets, neighborhoods, and transit hubs. Every technical configuration—from facial recognition to data retention and human oversight—creates real ethical trade-offs under Philippine law (RA 10173).
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="switchPage('simulator')" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-lg shadow transition">
+            Launch Ethics Simulator &rarr;
+          </button>
+          <button onclick="switchPage('model')" class="px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg border border-white/20 transition">
+            Inspect Model Rules
+          </button>
+        </div>
+      </div>
+
+      <!-- Scenario Overview Placeholder (Dom - Scenario Lead) -->
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold text-slate-900">Scenario Overview &amp; Ethical Stakes</h3>
+          <span class="text-xs font-mono bg-amber-100 text-amber-800 px-2.5 py-1 rounded">Scenario Lead: Dom</span>
+        </div>
+        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+          [Placeholder for Dom's full narrative: Describe Matanglaya City's urban density, public safety pressures, and why deploying AI surveillance is not a simple binary choice between "safe" and "unsafe." Highlight how each configuration shifts risks onto different communities.]
+        </p>
+
+        <!-- 3 Required Course Domains -->
+        <div class="grid md:grid-cols-3 gap-4 mt-4">
+          <div class="p-4 rounded-lg bg-indigo-50/70 border border-indigo-100">
+            <h4 class="font-bold text-indigo-950 text-sm mb-1">1. Equity &amp; Social Justice</h4>
+            <p class="text-xs text-indigo-900/80 leading-relaxed">
+              Concentrating cameras in low-income or high-crime districts combined with algorithmic facial matching disproportionately exposes marginalized residents to false alerts and over-policing.
+            </p>
+          </div>
+          <div class="p-4 rounded-lg bg-emerald-50/70 border border-emerald-100">
+            <h4 class="font-bold text-emerald-950 text-sm mb-1">2. Governance &amp; Digital Rights</h4>
+            <p class="text-xs text-emerald-900/80 leading-relaxed">
+              Grounded in the <strong>Data Privacy Act of 2012 (RA 10173)</strong> and UNESCO AI Ethics guidelines—requiring clear Personal Information Controller accountability, auditability, and resident appeal mechanisms.
+            </p>
+          </div>
+          <div class="p-4 rounded-lg bg-teal-50/70 border border-teal-100">
+            <h4 class="font-bold text-teal-950 text-sm mb-1">3. Computing &amp; Sustainability</h4>
+            <p class="text-xs text-teal-900/80 leading-relaxed">
+              24/7 high-definition video inference, multi-terabyte cloud storage, and frequent camera/server hardware refresh cycles carry significant electricity, water, and e-waste footprints.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stakeholders Grid -->
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-900 mb-4">Key Stakeholders in Matanglaya City</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <p class="font-bold text-slate-900">Residents &amp; Commuters</p>
+            <p class="text-xs text-slate-600 mt-1">Seek street safety without sacrificing freedom of movement or anonymous daily travel.</p>
+          </div>
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <p class="font-bold text-slate-900">Heavily Watched Districts &amp; Wrongly Flagged</p>
+            <p class="text-xs text-slate-600 mt-1">Bear disproportionate surveillance, false facial matches, and need accessible human appeal channels.</p>
+          </div>
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <p class="font-bold text-slate-900">Matanglaya City Government</p>
+            <p class="text-xs text-slate-600 mt-1">Balances crime reduction, public trust, procurement budgets, and legal compliance.</p>
+          </div>
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <p class="font-bold text-slate-900">Local Police &amp; Investigators</p>
+            <p class="text-xs text-slate-600 mt-1">Rely on rapid alerts and stored footage to prevent incidents and solve crimes.</p>
+          </div>
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <p class="font-bold text-slate-900">Camera &amp; AI Vendor</p>
+            <p class="text-xs text-slate-600 mt-1">Seeks contract revenue and operational control, introducing risks of commercial data reuse.</p>
+          </div>
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <p class="font-bold text-slate-900">IT Staff &amp; Regulators (NPC / CHR)</p>
+            <p class="text-xs text-slate-600 mt-1">Operators verify alerts and secure systems; NPC and CHR enforce privacy and human rights laws.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10-12 Minute Video Walkthrough Embed Placeholder -->
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold text-slate-900">Project Video Walkthrough (10–12 Minutes)</h3>
+          <span class="text-xs font-mono bg-blue-100 text-blue-800 px-2.5 py-1 rounded">Video Editor: Sonette</span>
+        </div>
+        <div class="aspect-video w-full max-w-4xl mx-auto rounded-xl bg-slate-900 border-2 border-dashed border-slate-600 flex flex-col items-center justify-center text-center p-6 text-slate-300">
+          <svg class="w-12 h-12 text-blue-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <p class="font-semibold text-white text-base">YouTube Video Embed Placeholder</p>
+          <p class="text-xs text-slate-400 max-w-md mt-1">
+            Replace this box with your unlisted/public YouTube &lt;iframe&gt; covering: (1) Scenario &amp; Why It Matters (Dom), (2) Simulator Demo (Mai), (3) Model Walkthrough (Sonette), and (4) Ethical Insights &amp; Limitations (D/Nej).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: SIMULATOR
+         ========================================================= -->
+    <section id="page-simulator" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Matanglaya City Policy &amp; Technical Simulator</h2>
+          <p class="text-sm text-slate-600">Adjust the 6 system decisions below. Every indicator starts at <strong>50</strong> (higher is always better) and updates live from rule weights + cross-variable interactions.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="applyPreset('balanced')" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">
+            Preset: Rights-Balanced
+          </button>
+          <button onclick="applyPreset('dragnet')" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+            Preset: Maximum Dragnet
+          </button>
+          <button onclick="resetSimulator()" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+            Reset to Baseline
+          </button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- LEFT COLUMN: 6 DECISION VARIABLES -->
+        <div class="lg:col-span-6 space-y-4" id="decisions-container">
+          <!-- Dynamically populated by JS -->
+        </div>
+
+        <!-- RIGHT COLUMN: 6 INDICATORS + LIVE ANALYSIS -->
+        <div class="lg:col-span-6 space-y-5 lg:sticky lg:top-20">
+          <!-- Indicator Bars Card -->
+          <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold text-slate-900">Consequence Indicators (0–100)</h3>
+              <span class="text-xs text-slate-500">Baseline = 50 &middot; Higher is better</span>
+            </div>
+            <div class="space-y-4" id="indicators-container">
+              <!-- Dynamically populated by JS -->
+            </div>
+          </div>
+
+          <!-- Active Trade-Off Summary -->
+          <div class="bg-slate-900 text-white rounded-xl p-5 shadow-sm">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-blue-300 mb-1.5">Active Ethical Trade-Off</h4>
+            <p id="tradeoff-summary" class="text-sm text-slate-100 leading-relaxed"></p>
+          </div>
+
+          <!-- Triggered Interactions Alert Box -->
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">Triggered Cross-Variable Interactions</h4>
+            <ul id="active-interactions-list" class="space-y-2 text-xs text-amber-950">
+              <!-- Dynamically populated by JS -->
+            </ul>
+          </div>
+
+          <!-- Why Scores Changed & Stakeholder Impact -->
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Why the Scores Changed (Rule Trace)</h4>
+              <ul id="why-changed-list" class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+                <!-- Dynamically populated by JS -->
+              </ul>
+            </div>
+            <hr class="border-slate-100" />
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Who Gains, Who Loses</h4>
+              <ul id="stakeholder-impact-list" class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+                <!-- Dynamically populated by JS -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: HOW THE MODEL WORKS
+         ========================================================= -->
+    <section id="page-model" class="hidden space-y-8">
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-xl font-bold text-slate-900">Rule-Based Scoring Methodology</h2>
+          <span class="text-xs font-mono bg-purple-100 text-purple-800 px-2.5 py-1 rounded">Model Lead: Sonette</span>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          This simulator uses a transparent, deterministic rule engine—not pre-written branching stories or AI-generated judgments. Every indicator begins at a neutral baseline of <strong>50</strong>. Each selected option adds or subtracts points based on documented legal and empirical reasoning, followed by conditional interaction modifiers, and is clamped between <strong>0 and 100</strong>.
+        </p>
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+          <strong>Methodological Disclaimer:</strong> Numerical weights (Strong = &plusmn;12 to &plusmn;15, Moderate = &plusmn;7 to &plusmn;10, Weak = &plusmn;2 to &plusmn;5) are hypothetical illustrative parameters calibrated to demonstrate directional trade-offs rather than predict exact real-world statistics. Sonette's Accountability rules reflect finalized research; remaining weights use group placeholder magnitudes pending final calibration.
+        </div>
+      </div>
+
+      <!-- Full Decision-to-Indicator Weight Matrix -->
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-x-auto">
+        <h3 class="text-lg font-bold text-slate-900 mb-1">Decision-to-Indicator Weight Matrix</h3>
+        <p class="text-xs text-slate-500 mb-4">Generated directly from the simulator's live JavaScript rule table.</p>
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+              <th class="p-3 font-bold">Variable &amp; Option</th>
+              <th class="p-3 font-bold text-center">Equity</th>
+              <th class="p-3 font-bold text-center">Data Sec.</th>
+              <th class="p-3 font-bold text-center">Privacy</th>
+              <th class="p-3 font-bold text-center">Accountability</th>
+              <th class="p-3 font-bold text-center">Public Safety</th>
+              <th class="p-3 font-bold text-center">Sustainability</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-table-body" class="divide-y divide-slate-200">
+            <!-- Dynamically populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5 Cross-Variable Interactions Cards -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">Cross-Variable Interactions (5 Conditional Rules)</h3>
+        <div class="grid md:grid-cols-2 gap-4" id="interactions-doc-container">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+
+      <!-- IF-THEN-BECAUSE Research Documentation -->
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900">IF–THEN–BECAUSE Rule Justifications</h3>
+          <span class="text-xs font-mono bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded">Accountability Research Integrated</span>
+        </div>
+
+        <div class="space-y-4 text-sm text-slate-700">
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <h4 class="font-bold text-slate-900 mb-1">1. Accountability &times; System Operator and Data Control (Sonette)</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs leading-relaxed">
+              <li><strong>Government operates &amp; controls data (+7):</strong> IF the government operates the system and controls its data, THEN Accountability increases BECAUSE responsibility for operations and data governance is directly assigned to the public institution.</li>
+              <li><strong>Vendor operates; government controls data (+2):</strong> IF a private vendor operates the system while the government controls the data, THEN Accountability increases slightly from baseline BECAUSE government control preserves institutional responsibility, though outsourcing requires extra oversight.</li>
+              <li><strong>Vendor operates &amp; controls data (&minus;5):</strong> IF a private vendor operates and controls data, THEN Accountability decreases BECAUSE oversight becomes dependent on contractual arrangements and vendor monitoring.</li>
+              <li><strong>Evidence &amp; Course Concepts:</strong> Data Privacy Act of 2012 (RA 10173, Sec. 14 &amp; 21) on Personal Information Controller (PIC) accountability; UNESCO Recommendation on the Ethics of AI (2021, Paras. 35–36). Applies <em>Technology Governance and Responsible Innovation</em> &amp; <em>Ethical Frameworks and Professional Responsibility</em>.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <h4 class="font-bold text-slate-900 mb-1">2. Accountability &times; Human Review of Alerts (Sonette)</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs leading-relaxed">
+              <li><strong>Automatic action (&minus;8):</strong> IF the system triggers police action without human verification, THEN Accountability decreases BECAUSE no human examines AI outputs or takes responsibility before consequences occur.</li>
+              <li><strong>Human verifies before action (+5):</strong> IF a human verifies AI output before action, THEN Accountability increases BECAUSE an operator is assigned to examine outputs prior to enforcement.</li>
+              <li><strong>Human verifies + resident appeal (+8):</strong> IF human verification is paired with a resident appeal option, THEN Accountability increases further BECAUSE decisions face pre-action scrutiny and post-action correction avenues.</li>
+              <li><strong>Assumptions:</strong> Reviewers have adequate training, time, and authority to override AI outputs; residents have an accessible, meaningful appeal process.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <h4 class="font-bold text-slate-900 mb-1">3. Privacy, Data Security &amp; Sustainability Rules (Dom — Placeholder Calibration)</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              [Placeholder for Dom's IF–THEN–BECAUSE write-ups covering: Retention Period &times; Data Security/Privacy/Sustainability, Camera Placement &times; Privacy, and Access Controls &times; Data Security, supported by RA 10173 data minimization/storage limitation principles and computing energy/storage literature.]
+            </p>
+          </div>
+
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
+            <h4 class="font-bold text-slate-900 mb-1">4. Equity of Impact &amp; Public Safety Effectivity Rules (Mai &amp; Nej — Placeholder Calibration)</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              [Placeholder for Mai &amp; Nej's IF–THEN–BECAUSE write-ups covering: Camera Placement &amp; Recognition Capability effects on Equity of Impact (e.g., algorithmic demographic bias in facial recognition) and Public Safety Effectivity (speed of incident detection vs. investigative utility).]
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model-Wide Assumptions & Limitations (D / Ethics Lead) -->
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold text-slate-900">Model-Wide Assumptions &amp; Limitations</h3>
+          <span class="text-xs font-mono bg-amber-100 text-amber-800 px-2.5 py-1 rounded">Ethics Lead: D / Nej</span>
+        </div>
+        <ul class="list-disc pl-5 space-y-2 text-xs text-slate-700 leading-relaxed">
+          <li><strong>Linear Additive Approximation:</strong> Real-world socio-technical harms compound non-linearly; our linear sum + 5 interaction terms simplify complex institutional feedback loops for educational clarity.</li>
+          <li><strong>Institutional Capacity Assumption:</strong> Positive governance adjustments (e.g., human review, strict warrant-based access, audit logs) assume Matanglaya City funds operator training and enforces anti-corruption rules rather than treating human oversight as a rubber stamp.</li>
+          <li><strong>Fixed Infrastructure Baseline:</strong> Environmental sustainability scores assume standard grid electricity and cloud storage; switching municipal data centers to renewable energy would alter absolute carbon impacts.</li>
+          <li>[Placeholder for D/Nej's additional course alignment notes and ethical framework reflections.]</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 4: REFERENCES, AI USE, AND CONTRIBUTIONS
+         ========================================================= -->
+    <section id="page-references" class="hidden space-y-8">
+      <!-- References -->
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">References (APA 7th Edition)</h2>
+        <ul class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed pl-6 -indent-6">
+          <li>
+            Buolamwini, J., &amp; Gebru, T. (2018). Gender shades: Intersectional accuracy disparities in commercial gender classification. <em>Proceedings of Machine Learning Research</em>, 81, 1–15. http://proceedings.mlr.press/v81/buolamwini18a.html
+          </li>
+          <li>
+            Republic Act No. 10173. (2012). <em>An Act Protecting Individual Personal Information in Information and Communications Systems in the Government and the Private Sector, Creating for this Purpose a National Privacy Commission, and for Other Purposes (Data Privacy Act of 2012)</em>. Official Gazette of the Republic of the Philippines. https://www.officialgazette.gov.ph/2012/08/15/republic-act-no-10173/
+          </li>
+          <li>
+            UNESCO. (2021). <em>Recommendation on the Ethics of Artificial Intelligence</em> (SHS/BIO/PI/2021/1). United Nations Educational, Scientific and Cultural Organization. https://unesdoc.unesco.org/ark:/48223/pf0000381137
+          </li>
+          <li class="text-slate-400 italic">
+            [Placeholder: Add Dom, Mai, and Nej's verified citations for data retention security, CCTV environmental/energy footprint, and algorithmic policing studies.]
+          </li>
+        </ul>
+      </div>
+
+      <!-- Generative AI Use Disclosure -->
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Generative AI Use Disclosure</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          In accordance with IS 201 academic integrity guidelines, Generative AI (Gemini) was used to scaffold the responsive HTML/Tailwind CSS layout, structure the JavaScript rule-calculation engine, and format the interactive UI components. All policy variables, Matanglaya City stakeholder definitions, IF–THEN–BECAUSE rule justifications, legal citations (RA 10173, UNESCO), and indicator weights were conceptualized, researched, and validated by the group members. No AI-generated judgments are used inside the simulator at runtime.
+        </p>
+      </div>
+
+      <!-- Group Contributions Table -->
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-x-auto">
+        <h3 class="text-lg font-bold text-slate-900 mb-4">Group Member Contributions &amp; Video Roles</h3>
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+              <th class="p-3 font-bold">Member</th>
+              <th class="p-3 font-bold">Project Role</th>
+              <th class="p-3 font-bold">Research &amp; Build Responsibilities</th>
+              <th class="p-3 font-bold">Video Walkthrough Segment</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">Mai</td>
+              <td class="p-3">Builder &amp; Equity Researcher</td>
+              <td class="p-3">HTML/CSS/JS implementation, GitHub Pages deployment, video embedding, Equity of Impact rules.</td>
+              <td class="p-3">Live Simulator Demo</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">Dom</td>
+              <td class="p-3">Scenario Lead &amp; Researcher</td>
+              <td class="p-3">Matanglaya City scenario overview, stakeholders, Privacy, Data Security, Environmental Sustainability, and 2 interaction rules.</td>
+              <td class="p-3">Scenario &amp; Why It Matters</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">Sonette</td>
+              <td class="p-3">Model Lead &amp; Video Editor</td>
+              <td class="p-3">Accountability rules, Recognition &times; Human Review interaction, scoring methodology, Page 3 compilation, and final video editing.</td>
+              <td class="p-3">Model Walkthrough</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">D / Nej</td>
+              <td class="p-3">Ethics Lead &amp; Researcher</td>
+              <td class="p-3">Course concept alignment, model-wide assumptions &amp; limitations, final rubric verification, and supporting rule research.</td>
+              <td class="p-3">Ethical Insights &amp; Limitations</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-12 py-6 text-center text-xs text-slate-500">
+    IS 201 Technology and Society Ethics Simulator &middot; Matanglaya City Smart Surveillance Project (2026)
+  </footer>
+
+  <!-- =========================================================
+       SIMULATOR RULE ENGINE & INTERACTIVITY (JAVASCRIPT)
+       ========================================================= -->
+  <script>
+    // 1. INDICATORS (6 total, all "higher is better", baseline = 50)
+    const INDICATORS = [
+      { id: 'equity', name: 'Equity of Impact', domain: 'Equity & Social Justice', desc: 'Whether surveillance and false matches fall evenly across residents.' },
+      { id: 'security', name: 'Data Security', domain: 'Cybersecurity', desc: 'Protection of stored surveillance footage from breaches and misuse.' },
+      { id: 'privacy', name: 'Privacy', domain: 'Privacy, Data & Digital Rights', desc: 'Ability to move through the city without being identified or tracked.' },
+      { id: 'accountability', name: 'Accountability', domain: 'Tech Governance & Innovation', desc: 'Transparency, human responsibility, and resident appeal mechanisms.' },
+      { id: 'safety', name: 'Public Safety Effectivity', domain: 'AI & Public Safety Utility', desc: 'Speed and effectiveness in preventing incidents and aiding investigations.' },
+      { id: 'sustainability', name: 'Environmental Sustainability', domain: 'Computing & Sustainability', desc: 'Energy, storage, bandwidth, and hardware e-waste footprint.' }
+    ];
+
+    // 2. DECISION VARIABLES (6 total, 3 options each)
+    // Note: Accountability weights for Operator and Human Review reflect Sonette's finalized numbers.
+    // Other weights use placeholder Strong (±12), Moderate (±7), Weak (±3) values pending final calibration.
+    const VARIABLES = [
+      {
+        id: 'placement',
+        title: '1. Camera Placement',
+        subtitle: 'Where AI cameras are physically installed across Matanglaya City',
+        options: [
+          {
+            id: 'even',
+            label: 'Spread evenly across the city',
+            hint: 'Uniform neighborhood coverage',
+            effects: { equity: 8, security: 0, privacy: -8, accountability: 0, safety: 4, sustainability: -6 },
+            reason: 'Even placement distributes surveillance burdens fairly (+8 Equity) but creates a citywide tracking net (-8 Privacy) and requires more hardware (-6 Sustainability).'
+          },
+          {
+            id: 'high_crime',
+            label: 'Concentrated in high-crime areas',
+            hint: 'Targeted deployment in flagged districts',
+            effects: { equity: -10, security: 0, privacy: 4, accountability: 0, safety: 8, sustainability: 4 },
+            reason: 'Focusing on high-crime zones boosts deterrence (+8 Safety) with fewer cameras (+4 Sustainability), but concentrates false matches on marginalized districts (-10 Equity).'
+          },
+          {
+            id: 'transit',
+            label: 'Concentrated in transport hubs',
+            hint: 'Jeepney terminals, train stations, main avenues',
+            effects: { equity: -2, security: 0, privacy: -2, accountability: 0, safety: 6, sustainability: 5 },
+            reason: 'Transit hubs monitor public bottlenecks efficiently (+6 Safety, +5 Sustainability) with moderate impact on daily commuters (-2 Equity, -2 Privacy).'
+          }
+        ]
+      },
+      {
+        id: 'recognition',
+        title: '2. Recognition Capability',
+        subtitle: 'What the computer vision model detects and identifies',
+        options: [
+          {
+            id: 'object_only',
+            label: 'No identification (dangerous objects & incidents only)',
+            hint: 'Detects weapons, fires, crashes—no facial matching',
+            effects: { equity: 8, security: 4, privacy: 12, accountability: 2, safety: -3, sustainability: 6 },
+            reason: 'Object-only detection avoids biometric tracking (+12 Privacy) and demographic face bias (+8 Equity), though investigators get less identity data (-3 Safety).'
+          },
+          {
+            id: 'watchlist',
+            label: 'Matches faces against a watchlist',
+            hint: 'Biometric alerts only for flagged suspects',
+            effects: { equity: -5, security: -3, privacy: -6, accountability: -2, safety: 7, sustainability: -2 },
+            reason: 'Watchlist matching aids suspect apprehension (+7 Safety) but introduces biometric false-positive disparities (-5 Equity) and tracking risks (-6 Privacy).'
+          },
+          {
+            id: 'everyone',
+            label: 'Identifies everyone in view',
+            hint: 'Continuous facial recognition & identity logging',
+            effects: { equity: -12, security: -8, privacy: -15, accountability: -5, safety: 10, sustainability: -8 },
+            reason: 'Universal identification maximizes investigative reach (+10 Safety) at severe cost to anonymity (-15 Privacy), equity (-12 Equity), and compute load (-8 Sustainability).'
+          }
+        ]
+      },
+      {
+        id: 'retention',
+        title: '3. Retention Period',
+        subtitle: 'How long recorded video and metadata are stored',
+        options: [
+          {
+            id: 'live_only',
+            label: 'Live monitoring only (no storage)',
+            hint: 'Real-time feed discarded immediately',
+            effects: { equity: 3, security: 12, privacy: 12, accountability: -3, safety: -8, sustainability: 10 },
+            reason: 'Zero storage eliminates data breach pools (+12 Data Security, +12 Privacy) and server power (+10 Sustainability), but leaves no footage for post-incident investigation (-8 Safety).'
+          },
+          {
+            id: 'one_month',
+            label: '1 month retention',
+            hint: '30-day rolling deletion window',
+            effects: { equity: 0, security: 3, privacy: 0, accountability: 3, safety: 6, sustainability: 0 },
+            reason: 'A 30-day window supports criminal investigations and audit reviews (+6 Safety, +3 Accountability) while limiting long-term exposure (+3 Data Security).'
+          },
+          {
+            id: 'one_year',
+            label: '1 year retention',
+            hint: 'Long-term archival storage',
+            effects: { equity: -4, security: -12, privacy: -12, accountability: 2, safety: 8, sustainability: -10 },
+            reason: 'One-year archives create high-value breach targets (-12 Data Security), enable historical movement profiling (-12 Privacy), and consume heavy server energy (-10 Sustainability).'
+          }
+        ]
+      },
+      {
+        id: 'operator',
+        title: '4. System Operator & Data Control',
+        subtitle: 'Who runs the AI infrastructure and holds Legal Controller authority',
+        options: [
+          {
+            id: 'gov_all',
+            label: 'Government runs system & controls data',
+            hint: 'Direct municipal operation under RA 10173',
+            effects: { equity: 2, security: 4, privacy: 6, accountability: 7, safety: 2, sustainability: 0 },
+            reason: 'Direct public operation assigns clear RA 10173 PIC accountability (+7 Accountability) and avoids commercial data monetization (+6 Privacy).'
+          },
+          {
+            id: 'vendor_op_gov_data',
+            label: 'Private vendor runs system; government controls data',
+            hint: 'Outsourced technical ops, public data ownership',
+            effects: { equity: 0, security: 0, privacy: 0, accountability: 2, safety: 4, sustainability: 0 },
+            reason: 'Government data control preserves institutional responsibility (+2 Accountability) while leveraging vendor technical capacity (+4 Safety).'
+          },
+          {
+            id: 'vendor_all',
+            label: 'Private vendor runs system & controls data',
+            hint: 'Turnkey private surveillance contract',
+            effects: { equity: -4, security: -6, privacy: -10, accountability: -5, safety: 3, sustainability: -2 },
+            reason: 'Outsourcing both operations and data weakens public oversight (-5 Accountability) and increases commercial reuse and breach exposure (-10 Privacy, -6 Data Security).'
+          }
+        ]
+      },
+      {
+        id: 'human_review',
+        title: '5. Human Review of Alerts',
+        subtitle: 'Oversight before police dispatch and recourse for residents',
+        options: [
+          {
+            id: 'auto',
+            label: 'Automatic action (no human check)',
+            hint: 'AI alerts immediately dispatch police',
+            effects: { equity: -10, security: 0, privacy: -3, accountability: -8, safety: 8, sustainability: 2 },
+            reason: 'Automated dispatch maximizes response speed (+8 Safety) but removes human responsibility (-8 Accountability) and sends armed responders on unverified false positives (-10 Equity).'
+          },
+          {
+            id: 'verify',
+            label: 'Human verifies before action',
+            hint: 'Operator confirms alert before deployment',
+            effects: { equity: 5, security: 0, privacy: 2, accountability: 5, safety: -2, sustainability: -2 },
+            reason: 'Mandatory human verification filters out false positives (+5 Equity) and establishes an accountable operator (+5 Accountability), adding slight response delay (-2 Safety).'
+          },
+          {
+            id: 'verify_appeal',
+            label: 'Human verifies + appeal option for residents',
+            hint: 'Pre-action check plus formal challenge mechanism',
+            effects: { equity: 10, security: 0, privacy: 4, accountability: 8, safety: -4, sustainability: -3 },
+            reason: 'Combining pre-action review with resident appeals maximizes due process (+8 Accountability, +10 Equity) while slowing rapid enforcement (-4 Safety).'
+          }
+        ]
+      },
+      {
+        id: 'access',
+        title: '6. Access Controls',
+        subtitle: 'Who can view, query, and download surveillance footage',
+        options: [
+          {
+            id: 'open',
+            label: 'Open access (any officer can view & download)',
+            hint: 'Unrestricted police credential access',
+            effects: { equity: -5, security: -12, privacy: -10, accountability: -8, safety: 7, sustainability: 0 },
+            reason: 'Unrestricted access speeds up street inquiries (+7 Safety) but invites insider snooping, leaks, and untraceable misuse (-12 Data Security, -10 Privacy, -8 Accountability).'
+          },
+          {
+            id: 'rbac',
+            label: 'Role-based access control',
+            hint: 'Restricted to assigned staff for specific tasks',
+            effects: { equity: 2, security: 6, privacy: 4, accountability: 4, safety: 0, sustainability: 0 },
+            reason: 'Role-based permissions limit exposure to authorized personnel (+6 Data Security, +4 Privacy, +4 Accountability) without major investigative bottlenecks.'
+          },
+          {
+            id: 'strict',
+            label: 'Strict access (RBAC + audit logs + warrant)',
+            hint: 'Full access logging & judicial warrant for stored video',
+            effects: { equity: 6, security: 12, privacy: 10, accountability: 10, safety: -6, sustainability: -2 },
+            reason: 'Audit logs and warrant checks protect civil liberties and deter abuse (+12 Data Security, +10 Accountability, +10 Privacy), though retrieval takes longer (-6 Safety).'
+          }
+        ]
+      }
+    ];
+
+    // 3. CROSS-VARIABLE INTERACTIONS (5 total)
+    const INTERACTIONS = [
+      {
+        id: 'int1',
+        name: 'Interaction 1: Camera Placement × Recognition',
+        condition: (s) => (s.placement === 'high_crime' || s.placement === 'transit') && (s.recognition === 'watchlist' || s.recognition === 'everyone'),
+        effects: { equity: -8 },
+        description: 'Concentrating cameras in specific districts/hubs while running facial identification compounds algorithmic false matches on the same local population (-8 Equity).'
+      },
+      {
+        id: 'int2',
+        name: 'Interaction 2: Retention Period × Camera Placement',
+        condition: (s) => s.retention === 'one_year' && s.placement === 'even',
+        effects: { privacy: -8 },
+        description: 'Storing footage for 1 year across a citywide camera grid turns isolated clips into a searchable movement history of every resident (-8 Privacy).'
+      },
+      {
+        id: 'int3',
+        name: 'Interaction 3: Recognition × Human Review',
+        condition: (s) => (s.recognition === 'watchlist' || s.recognition === 'everyone') && s.human_review === 'auto',
+        effects: { equity: -8, accountability: -5 },
+        description: 'Routing biometric facial matches directly to police dispatch without human verification magnifies biased false arrests (-8 Equity, -5 Accountability).'
+      },
+      {
+        id: 'int4',
+        name: 'Interaction 4: Operator × Retention Period',
+        condition: (s) => s.operator === 'vendor_all' && s.retention === 'one_year',
+        effects: { privacy: -7, security: -6 },
+        description: 'Allowing a private vendor to control 1-year archives heightens risks of secondary commercial profiling and third-party breaches (-7 Privacy, -6 Data Security).'
+      },
+      {
+        id: 'int5',
+        name: 'Interaction 5: Retention Period × Access Controls',
+        condition: (s) => s.retention === 'one_year' && s.access === 'open',
+        effects: { security: -8, accountability: -4 },
+        description: 'Combining 1-year video archives with open officer access creates a massive, unmonitored pool of sensitive personal data vulnerable to abuse (-8 Data Security, -4 Accountability).'
+      }
+    ];
+
+    // Default neutral-ish starting state
+    const DEFAULT_STATE = {
+      placement: 'transit',
+      recognition: 'watchlist',
+      retention: 'one_month',
+      operator: 'vendor_op_gov_data',
+      human_review: 'verify',
+      access: 'rbac'
+    };
+
+    let state = { ...DEFAULT_STATE };
+
+    // Navigation switching
+    function switchPage(pageId) {
+      ['home', 'simulator', 'model', 'references'].forEach(id => {
+        document.getElementById(`page-${id}`).classList.add('hidden');
+        document.getElementById(`nav-${id}`).classList.remove('tab-active');
+      });
+      document.getElementById(`page-${pageId}`).classList.remove('hidden');
+      document.getElementById(`nav-${pageId}`).classList.add('tab-active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Render left-column variable radio cards
+    function renderDecisions() {
+      const container = document.getElementById('decisions-container');
+      container.innerHTML = VARIABLES.map(v => `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900">${v.title}</h3>
+          <p class="text-xs text-slate-500 mb-3">${v.subtitle}</p>
+          <div class="space-y-2">
+            ${v.options.map(opt => {
+              const checked = state[v.id] === opt.id;
+              return `
+                <label class="flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition ${
+                  checked ? 'border-blue-600 bg-blue-50/70' : 'border-slate-200 hover:bg-slate-50'
+                }">
+                  <input type="radio" name="${v.id}" value="${opt.id}" ${checked ? 'checked' : ''}
+                    onchange="updateDecision('${v.id}', '${opt.id}')"
+                    class="mt-0.5 text-blue-600 focus:ring-blue-500" />
+                  <div class="flex-1">
+                    <div class="text-xs sm:text-sm font-semibold text-slate-900">${opt.label}</div>
+                    <div class="text-xs text-slate-500">${opt.hint}</div>
+                  </div>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateDecision(varId, optId) {
+      state[varId] = optId;
+      renderDecisions();
+      recalculate();
+    }
+
+    function resetSimulator() {
+      state = { ...DEFAULT_STATE };
+      renderDecisions();
+      recalculate();
+    }
+
+    function applyPreset(type) {
+      if (type === 'balanced') {
+        state = {
+          placement: 'transit',
+          recognition: 'object_only',
+          retention: 'one_month',
+          operator: 'gov_all',
+          human_review: 'verify_appeal',
+          access: 'strict'
+        };
+      } else if (type === 'dragnet') {
+        state = {
+          placement: 'high_crime',
+          recognition: 'everyone',
+          retention: 'one_year',
+          operator: 'vendor_all',
+          human_review: 'auto',
+          access: 'open'
+        };
+      }
+      renderDecisions();
+      recalculate();
+    }
+
+    // Core calculation & UI update
+    function recalculate() {
+      const scores = { equity: 50, security: 50, privacy: 50, accountability: 50, safety: 50, sustainability: 50 };
+      const reasons = [];
+
+      // Apply base rules
+      VARIABLES.forEach(v => {
+        const chosen = v.options.find(o => o.id === state[v.id]);
+        if (chosen) {
+          reasons.push(chosen.reason);
+          Object.entries(chosen.effects).forEach(([k, val]) => {
+            scores[k] += val;
+          });
+        }
+      });
+
+      // Apply conditional interactions
+      const triggeredInteractions = [];
+      INTERACTIONS.forEach(inter => {
+        if (inter.condition(state)) {
+          triggeredInteractions.push(inter);
+          Object.entries(inter.effects).forEach(([k, val]) => {
+            scores[k] += val;
+          });
+        }
+      });
+
+      // Clamp 0 - 100
+      Object.keys(scores).forEach(k => {
+        scores[k] = Math.max(0, Math.min(100, scores[k]));
+      });
+
+      // Render indicator bars
+      const indContainer = document.getElementById('indicators-container');
+      indContainer.innerHTML = INDICATORS.map(ind => {
+        const val = scores[ind.id];
+        const delta = val - 50;
+        const deltaText = delta === 0 ? '0' : (delta > 0 ? `+${delta}` : `${delta}`);
+        let barColor = 'bg-blue-600';
+        if (val < 35) barColor = 'bg-rose-600';
+        else if (val < 50) barColor = 'bg-amber-500';
+        else if (val >= 70) barColor = 'bg-emerald-600';
+
+        return `
+          <div>
+            <div class="flex justify-between items-baseline mb-1">
+              <div>
+                <span class="text-xs sm:text-sm font-bold text-slate-900">${ind.name}</span>
+                <span class="text-[11px] text-slate-400 ml-1.5">(${ind.domain})</span>
+              </div>
+              <div class="text-xs font-mono font-bold">
+                <span class="text-slate-900 text-sm">${val}</span><span class="text-slate-400">/100</span>
+                <span class="ml-1 px-1.5 py-0.5 rounded text-[10px] ${
+                  delta > 0 ? 'bg-emerald-100 text-emerald-800' : delta < 0 ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-600'
+                }">${deltaText}</span>
+              </div>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} bar-transition rounded-full" style="width: ${val}%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5">${ind.desc}</p>
+          </div>
+        `;
+      }).join('');
+
+      // Active Trade-off summary
+      const sorted = [...INDICATORS].sort((a, b) => scores[b.id] - scores[a.id]);
+      const highest = sorted[0];
+      const lowest = sorted[sorted.length - 1];
+      document.getElementById('tradeoff-summary').innerHTML = `
+        Your current configuration scores highest on <strong>${highest.name} (${scores[highest.id]}/100)</strong> and lowest on <strong>${lowest.name} (${scores[lowest.id]}/100)</strong>. Improving <em>${lowest.name}</em> requires tightening oversight, limiting data collection, or accepting slower enforcement response—illustrating the core governance trade-off in Matanglaya City.
+      `;
+
+      // Triggered interactions list
+      const interList = document.getElementById('active-interactions-list');
+      if (triggeredInteractions.length === 0) {
+        interList.innerHTML = `<li class="text-amber-800 italic">No compounding risk interactions are currently triggered by this combination.</li>`;
+      } else {
+        interList.innerHTML = triggeredInteractions.map(i => `
+          <li class="p-2.5 rounded bg-amber-100/70 border border-amber-300/60">
+            <span class="font-bold block">${i.name}</span>
+            <span>${i.description}</span>
+          </li>
+        `).join('');
+      }
+
+      // Why scores changed
+      document.getElementById('why-changed-list').innerHTML = reasons.map(r => `<li>${r}</li>`).join('');
+
+      // Dynamic Who Gains, Who Loses
+      const stakeholderNotes = [];
+      if (scores.safety >= 60) {
+        stakeholderNotes.push('<strong>Police &amp; City Investigators gain:</strong> Faster detection and richer footage accelerate incident response.');
+      } else {
+        stakeholderNotes.push('<strong>Police &amp; City Investigators lose:</strong> Stricter limits or live-only feeds slow down evidence retrieval.');
+      }
+      if (scores.privacy >= 60 && scores.equity >= 60) {
+        stakeholderNotes.push('<strong>Ordinary Residents &amp; Marginalized Districts gain:</strong> Daily movement remains largely anonymous with low false-match exposure.');
+      } else {
+        stakeholderNotes.push('<strong>Watched Districts &amp; Commuters lose:</strong> Heightened tracking and biometric false positives fall unevenly on public spaces.');
+      }
+      if (state.operator === 'vendor_all') {
+        stakeholderNotes.push('<strong>Private AI Vendor gains:</strong> Full operational and data control increases vendor autonomy, while NPC regulatory oversight weakens.');
+      } else {
+        stakeholderNotes.push('<strong>Regulators (NPC / CHR) &amp; Residents gain:</strong> Public data control keeps accountability anchored under RA 10173.');
+      }
+      if (scores.sustainability < 45) {
+        stakeholderNotes.push('<strong>Local Environment loses:</strong> Heavy continuous inference and long-term video storage drive up electricity and e-waste burdens.');
+      }
+      document.getElementById('stakeholder-impact-list').innerHTML = stakeholderNotes.map(n => `<li>${n}</li>`).join('');
+    }
+
+    // Populate Page 3 Documentation Tables automatically from live rules
+    function renderModelDocs() {
+      const tbody = document.getElementById('matrix-table-body');
+      const formatCell = (val) => {
+        if (!val || val === 0) return `<span class="text-slate-300">0</span>`;
+        return val > 0
+          ? `<span class="font-bold text-emerald-700">+${val}</span>`
+          : `<span class="font-bold text-rose-700">${val}</span>`;
+      };
+
+      let rowsHtml = '';
+      VARIABLES.forEach(v => {
+        v.options.forEach((opt, idx) => {
+          rowsHtml += `
+            <tr class="${idx === 0 ? 'border-t-2 border-slate-300' : ''}">
+              <td class="p-2.5">
+                <span class="text-[11px] font-semibold text-slate-400 block">${idx === 0 ? v.title : ''}</span>
+                <span class="font-medium text-slate-800">${opt.label}</span>
+              </td>
+              <td class="p-2.5 text-center font-mono">${formatCell(opt.effects.equity)}</td>
+              <td class="p-2.5 text-center font-mono">${formatCell(opt.effects.security)}</td>
+              <td class="p-2.5 text-center font-mono">${formatCell(opt.effects.privacy)}</td>
+              <td class="p-2.5 text-center font-mono">${formatCell(opt.effects.accountability)}</td>
+              <td class="p-2.5 text-center font-mono">${formatCell(opt.effects.safety)}</td>
+              <td class="p-2.5 text-center font-mono">${formatCell(opt.effects.sustainability)}</td>
+            </tr>
+          `;
+        });
+      });
+      tbody.innerHTML = rowsHtml;
+
+      const interDoc = document.getElementById('interactions-doc-container');
+      interDoc.innerHTML = INTERACTIONS.map(inter => {
+        const badges = Object.entries(inter.effects).map(([k, val]) =>
+          `<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-rose-100 text-rose-800">${k.toUpperCase()} ${val}</span>`
+        ).join(' ');
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h4 class="text-sm font-bold text-slate-900">${inter.name}</h4>
+              <div class="flex gap-1">${badges}</div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${inter.description}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Initialize on load
+    renderDecisions();
+    recalculate();
+    renderModelDocs();
+  </script>
+</body>
+</html>
