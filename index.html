@@ -427,6 +427,9 @@
             National Privacy Commission. (2024). <em>NPC Circular No. 2024-02: Rules on the use of closed-circuit television (CCTV) systems</em> (Section 5[B][3][a]–[c]). https://privacy.gov.ph/npc-circulars/
           </li>
           <li>
+            Office of the Privacy Commissioner of Canada et al. (2022). <em>Privacy guidance on facial recognition for police agencies</em>. https://www.priv.gc.ca/en/privacy-topics/surveillance/police-and-public-safety/gd_fr_202205/
+          </li>
+          <li>
             Republic Act No. 10173. (2012). <em>An Act Protecting Individual Personal Information in Information and Communications Systems in the Government and the Private Sector, Creating for this Purpose a National Privacy Commission, and for Other Purposes (Data Privacy Act of 2012)</em>. Official Gazette of the Republic of the Philippines. https://www.officialgazette.gov.ph/2012/08/15/republic-act-no-10173/
           </li>
           <li>
@@ -708,11 +711,11 @@
         name: 'Interaction 3: Recognition × Human Review',
         condition: (s) => (s.recognition === 'watchlist' || s.recognition === 'everyone') && s.human_review === 'auto',
         effects: { equity: -8, accountability: -5 },
-        description: 'Routing biometric facial matches directly to police dispatch without human verification magnifies biased false arrests (-8 Equity, -5 Accountability).',
-        evidence: 'ACLU (2024) documentation of wrongful arrests from unverified facial recognition alerts; UNESCO (2021) human-in-the-loop mandate.',
-        weightRationale: 'Set at -8 Equity and -5 Accountability because removing human screening turns probabilistic biometric guesses directly into coercive police action.',
-        concepts: 'Equity and Social Justice; Ethical Frameworks & Professional Responsibility',
-        assumptions: 'Assumes police officers treat automated dispatch alerts as actionable probable cause.'
+        description: 'Acting on facial recognition alerts without prior human verification increases the risk of disproportionate harm due to demographic differences in false-positive matches (-8 Equity) and weakens accountability by allowing AI-generated matches to influence police action without human scrutiny (-5 Accountability).',
+        evidence: 'NIST (2019) documented demographic differences in facial recognition false-positive rates. Canada\'s Office of the Privacy Commissioner (2022) recommends human review before police act on facial recognition matches. UNESCO (2021) emphasizes that AI cannot replace ultimate human responsibility and accountability.',
+        weightRationale: 'Moderate negative adjustments reflect the risks of acting on potentially inaccurate facial recognition matches without independent human scrutiny. The weights represent additional effects of combining facial recognition with automatic action.',
+        concepts: 'Equity and Social Justice; Technology Governance and Responsible Innovation; Ethical Frameworks and Professional Responsibility; AI Ethics',
+        assumptions: 'Assumes facial recognition alerts can influence police intervention, false-positive rates may differ across demographic groups, and no meaningful human verification occurs before action.'
       },
       {
         id: 'int4',
