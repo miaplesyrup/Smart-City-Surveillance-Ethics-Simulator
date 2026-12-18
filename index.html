@@ -1181,17 +1181,17 @@
         weightRationale: 'Moderate negative adjustments reflect the risks of acting on potentially inaccurate facial recognition matches without independent human scrutiny. The weights represent additional effects of combining facial recognition with automatic action.',
         concepts: 'Equity and Social Justice; Technology Governance and Responsible Innovation; Ethical Frameworks and Professional Responsibility; AI Ethics',
         assumptions: 'Assumes facial recognition alerts can influence police intervention, false-positive rates may differ across demographic groups, and no meaningful human verification occurs before action.'
-      },
+      },      
       {
         id: 'int4',
         name: 'Interaction 4: Operator × Retention Period',
         condition: (s) => s.operator === 'vendor_all' && s.retention === 'one_year',
         effects: { privacy: -7, security: -6 },
-        description: 'Allowing a private vendor to control 1-year archives heightens risks of secondary commercial profiling and third-party breaches (-7 Privacy, -6 Data Security).',
-        evidence: 'RA 10173 Sections 14 & 21 regarding third-party data processing risks and breach notification obligations.',
-        weightRationale: 'Set at -7 Privacy and -6 Data Security because long-term private custody increases both attack surface duration and commercial repurposing incentives.',
-        concepts: 'Privacy, Data, and Digital Rights; Cybersecurity',
-        assumptions: 'Assumes municipal contract enforcement cannot continuously audit vendor internal servers.'
+        description: 'Allowing a private vendor to control one-year video archives increases the risks of unauthorized access, misuse, or processing beyond the intended purpose of the surveillance system (-7 Privacy, -6 Data Security).',
+        evidence: 'RA 10173, Section 14, requires safeguards when personal information processing is subcontracted. Section 20 requires reasonable and appropriate organizational, physical, and technical security measures. Section 21 maintains the personal information controller’s accountability for personal information under its control or custody, including information transferred to a third party for processing. The Data Privacy Act Implementing Rules and Regulations, Rule X, Sections 43–44, further address subcontracting safeguards and outsourcing agreements.',
+        weightRationale: 'Set at -7 Privacy and -6 Data Security because combining prolonged retention with vendor control increases the period and extent of exposure of sensitive footage. Both adjustments are Moderate penalties and represent evidence-informed modeling judgments, not empirically measured effects.',
+        concepts: 'Privacy, Data, and Digital Rights; Cybersecurity; Technology Governance and Responsible Innovation; Ethical Frameworks and Professional Responsibility',
+        assumptions: 'Assumes the private vendor has meaningful operational control over the storage and management of the surveillance archive, footage is retained for one year, and municipal oversight or contractual safeguards are insufficient to fully mitigate the additional risks. Does not assume that outsourcing automatically transfers legal accountability away from the government or that a breach or unauthorized secondary use necessarily occurs.'
       },
       {
         id: 'int5',
