@@ -464,7 +464,7 @@
       <!-- 10-12 Minute Video Walkthrough Embed Placeholder -->
       <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-lg font-bold text-slate-900">Project Video Walkthrough (10–12 Minutes)</h3>
+          <h3 class="text-lg font-bold text-slate-900">Project Video Walkthrough</h3>
           <span class="text-xs font-mono bg-blue-100 text-blue-800 px-2.5 py-1 rounded">Video Editor: Sonette</span>
         </div>
         <div class="aspect-video w-full max-w-4xl mx-auto rounded-xl bg-slate-900 border-2 border-dashed border-slate-600 flex flex-col items-center justify-center text-center p-6 text-slate-300">
@@ -490,14 +490,14 @@
           <p class="text-sm text-slate-600">Adjust the 6 system decisions below. Every indicator starts at <strong>50</strong> (higher is always better) and updates live from rule weights + cross-variable interactions.</p>
         </div>
         <div class="flex flex-wrap gap-2">
+          <button onclick="resetSimulator()" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+            Reset to Default State
+          </button>
           <button onclick="applyPreset('balanced')" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">
             Preset: Rights-Balanced
           </button>
           <button onclick="applyPreset('dragnet')" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
             Preset: Maximum Dragnet
-          </button>
-          <button onclick="resetSimulator()" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
-            Reset to Default State
           </button>
         </div>
       </div>
