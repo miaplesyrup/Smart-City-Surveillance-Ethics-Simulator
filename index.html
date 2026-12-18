@@ -563,19 +563,26 @@
         
         <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
           <!-- RULE-BASED SCORING METHODOLOGY -->
-        <div class="p-4 rounded-lg border border-slate-200 bg-slate-50">
-          <h3 class="font-bold text-slate-900 mb-2">Rule-Based Scoring Methodology</h3>
-          <span class="text-xs font-mono bg-amber-100 text-amber-800 px-2.5 py-1 rounded">Model Lead: Sonette</span>
+        <!-- RULE-BASED SCORING METHODOLOGY -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
         
-          <p class="text-xs leading-relaxed text-slate-700 mb-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-xl font-bold text-slate-900">Rule-Based Scoring Methodology</h2>
+        
+            <span class="text-xs font-mono bg-purple-100 text-purple-800 px-2.5 py-1 rounded">
+              Model Lead: Sonette
+            </span>
+          </div>
+        
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
             This simulator uses a transparent, deterministic, rule-based scoring system. Each of the six consequence indicators begins at a neutral reference score of <strong>50</strong> on a scale of <strong>0–100</strong>. This is a reference established for the simulation, not a measured representation of Matanglaya City's actual conditions. Each selected decision-variable option contributes numerical adjustments to the relevant indicators. Additional adjustments are applied when specified combinations of options trigger conditional interactions. Final scores are restricted to the 0–100 range.
           </p>
         
-          <p class="text-xs leading-relaxed text-slate-700">
-            <strong>Weight Classification:</strong> Weak adjustments range from ±2 to ±4; Moderate adjustments range from ±5 to ±8; and Strong adjustments range from ±10 to ±15. These categories indicate the relative magnitude assigned to modeled effects.
-          </p>
+          <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <strong>Weight Classification:</strong> Weak adjustments range from &plusmn;2 to &plusmn;4; Moderate adjustments range from &plusmn;5 to &plusmn;8; and Strong adjustments range from &plusmn;10 to &plusmn;15. These categories indicate the relative magnitude assigned to modeled effects.
+          </div>
+        
         </div>
-
 
       <!-- Full Decision-to-Indicator Weight Matrix -->
       <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-x-auto">
