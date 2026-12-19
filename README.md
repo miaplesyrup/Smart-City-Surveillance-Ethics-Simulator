@@ -3,7 +3,7 @@
 
 An interactive ethics simulator exploring the trade-offs involved in deploying an AI-powered CCTV surveillance system in a fictional Philippine city.
 
-**Course:** IS 201: Computer Ethics  
+**Course:** IS 201 Computer Ethics  
 **Team:** JustIEEECS League  
 **Semester & Academic Year:** First Semester A.Y. 2026-2027
 
